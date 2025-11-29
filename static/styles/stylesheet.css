@@ -1,0 +1,47 @@
+body {
+    background-color: #36454F;
+    color:white;
+    height: 100vh;
+    margin: auto 0px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    
+
+}
+.wrapper{
+    transform: translateY(-80px);
+}
+
+.input-group{
+    margin-bottom: 20px;
+}
+button{
+    padding: 5px;
+    display: inline-block;
+    margin-right: 60px; 
+    border-radius: 3px;
+    border: 1px solid white;
+    background-color: #36454F;
+    color: white;
+
+}
+.button-group{
+    margin-left: 50px;
+}
+.button-link{
+    text-decoration: none;
+    color: white;
+    padding: 5px;
+    border: 1px solid white;
+    border-radius: 3px;
+}
+
+.flash-container{
+    position: absolute;
+    top: 420px;   
+    left: 50%;
+    transform: translateX(-50%); 
+    text-align: center;
+    pointer-events: none; 
+}

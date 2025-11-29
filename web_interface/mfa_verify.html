@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFA Verification</title>
+
+    <link rel="stylesheet" type="text/css"
+          href="{{ url_for('static', filename='styles/stylesheet.css') }}">
+</head>
+
+<body>
+
+    <!-- Flash messages -->
+    <div class="flash-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flash-messages">
+                {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    </div>
+
+    <div class="wrapper">
+        <form class="mfa-form" action="/mfa-verify" method="post">
+            <h2>Multi-Factor Authentication</h2>
+
+            <p>Enter the 6-digit code from your MFA app.</p>
+
+            <!-- Hidden username field -->
+            <input type="hidden" name="username" value="{{ username }}">
+
+            <div class="input-group">
+                <label for="token">MFA Code</label>
+                <input type="text" id="token" name="token" maxlength="6" required>
+            </div>
+
+            <button type="submit">Verify</button>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MFA Setup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/stylesheet.css') }}">
+</head>
+<body>
+
+<div class="wrapper">
+    <h2>MFA Setup</h2>
+
+    <p>Your MFA Secret Key:</p>
+
+    <div class="mfa-secret-box">
+        <strong>{{ secret }}</strong>
+    </div>
+
+    <p>Please enter this secret key into your MFA desktop app to generate 6-digit login codes.</p>
+
+    <a href="/login" class="button-link">Go to Login Page</a>
+</div>
+
+</body>
+</html>

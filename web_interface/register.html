@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='styles/stylesheet.css') }}">
+
+</head>
+<!--Form-->
+<body>
+    <div class="flash-container">
+    {% with messages = get_flashed_messages(category_filter=["error"]) %}
+        {% if messages %}
+            <ul class="flash-messages">
+            {% for message in messages %}
+                <li class="error"> 
+                    {{ message }}
+                </li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    </div>
+
+    <div class="wrapper">
+        <form class="register-form" action="/register" method="post">
+            <h2>Register</h2>
+            <!--First Field-->
+            <div class="input-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" name="first-name" required>
+            </div>
+            <!--Second Field-->
+            <div class="input-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" name="last-name" required>
+            </div>
+            <!--thrid Field-->
+            <div class="input-group">
+                <label for="username">Create Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <!--fourth Field-->
+            <div class="input-group">
+                <label for="password">Create Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <!--Button Field-->
+            <div class="button-group">
+                <button type="submit">
+                    Register
+                </button>
+                <a href="/login"class="button-link">Login</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
